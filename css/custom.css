@@ -1,0 +1,54 @@
+/* Personal overrides; original theme and image assets stay intact. */
+.masthead h1 {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #fff;
+}
+.masthead h2 {
+  max-width: 30rem;
+  line-height: 1.6;
+}
+.btn {
+  border-radius: 0.2rem;
+  padding: 1rem 1.5rem;
+  letter-spacing: 0.08em;
+  box-shadow: none !important;
+}
+.about-section {
+  display: flex;
+  align-items: center;
+  min-height: 36rem;
+  padding: 6rem 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)),
+    url("../assets/img/about-f35.jpg") center center / cover no-repeat;
+}
+.about-section p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin-bottom: 0;
+}
+.projects-section { padding: 6rem 0; }
+.signup-section { padding: 6rem 0; }
+.footer { padding: 2.5rem 0; }
+
+.ega-emblem {
+  width: 15rem;
+  max-width: 100%;
+  height: auto;
+}
+.project-logo-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18rem;
+  padding: 3rem;
+  background: #fff;
+}
+.skills-section {
+  padding-top: 0;
+}
+.skills-section .project-text {
+  padding: 2.5rem 2rem;
+}

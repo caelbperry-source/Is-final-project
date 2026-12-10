@@ -1,0 +1,30 @@
+{
+  "parking-prototype.png": {
+    "source": "C:/Users/user/Documents/Codex/2026-10-24/i-x20/outputs/video-demo-preview.png",
+    "type": "Actual screenshot of recorded-video prototype",
+    "note": "Screenshot uses simulated test footage; does not demonstrate real-lot accuracy."
+  },
+  "tableau-job-trends.png": {
+    "source": "C:/Users/user/Downloads/Q20-Tableau-preview.png",
+    "type": "Actual Tableau project screenshot",
+    "title": "LinkedIn Tableau Project - Cael Perry"
+  },
+  "marine-officer-candidate.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Marine_Corps_officer_candidate_participate_in_physical_training.jpg",
+    "originalSource": "https://www.dvidshub.net/image/5690280/marine-corps-officer-candidate-participate-physical-training",
+    "credit": "U.S. Marine Corps / Lance Cpl. Phuchung Nguyen",
+    "license": "Public domain",
+    "note": "Representative image; does not depict Cael."
+  },
+  "bin-blasters-logo.png": {
+    "source": "https://binblasters.com/wp-content/uploads/2024/10/Bin-Blasters.png",
+    "website": "https://binblasters.com/",
+    "note": "Official public company logo used to identify the review automation project."
+  },
+  "eagle-globe-anchor.svg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Eagle,_Globe_and_Anchor.svg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Eagle%2C_Globe_and_Anchor.svg",
+    "license": "Public domain",
+    "description": "United States Marine Corps Eagle, Globe, and Anchor emblem"
+  }
+}
