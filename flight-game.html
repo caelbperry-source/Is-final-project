@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Afterburner: an original arcade dogfight game by Cael Perry, built with AI.">
+<title>Afterburner | Cael Perry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1520;color:#e5edf4;font-family:Arial,Helvetica,sans-serif}a{color:#b7d0de;text-underline-offset:4px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffc078;outline-offset:4px}button:disabled{cursor:default;opacity:.45}[hidden]{display:none!important}
+.shell{max-width:1320px;margin:auto;padding:0 28px}nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;border-bottom:1px solid #283541;font-size:13px}nav div{display:flex;gap:24px}.brand{font-weight:bold;letter-spacing:.08em;color:#eef4f7;text-decoration:none}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:30px 0 22px}.eyebrow{color:#d6a879;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:bold;margin:0 0 9px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;margin:0;line-height:1}h1 span{font-weight:400;color:#7e94a5}.mission-label{font-size:12px;color:#9db2c1;margin:8px 0 0}.game-wrap{position:relative;border:1px solid #3e505c;border-radius:5px;overflow:hidden;background:#183549;box-shadow:0 20px 60px #0004}canvas{display:block;width:100%;height: min(62vw,660px);min-height:360px;outline:none;touch-action:none}.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:start;padding:18px 22px;pointer-events:none;background:linear-gradient(#0b1b2cbb,transparent);font-family:Consolas,monospace}.hud strong{display:block;font-size:22px;font-weight:400}.hud small{color:#b6cbd9;font-size:10px;letter-spacing:.14em}.hud-group{display:flex;gap:30px}.hull-track{width:104px;height:4px;background:#eff5fa33;margin-top:7px}.hull-track i{display:block;height:100%;background:#8cd8b2;transition:width .15s}.hud-right{text-align:right}.hud-right strong{color:#ffc58d}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0a1a2eea,#10253dbb);padding:28px;overflow:auto}.briefing{width:min(100%,720px)}.briefing h2{font-size:clamp(27px,4vw,43px);margin:0 0 14px;letter-spacing:-.025em}.briefing>p{max-width:580px;color:#b9cbd7;line-height:1.65;font-size:14px}.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.plane-choice{text-align:left;border:1px solid #506376;border-radius:3px;background:#20324788;color:#eaf1f5;padding:15px;min-height:88px}.plane-choice[aria-pressed=true]{border-color:#fac28d;background:#bc895125;box-shadow:inset 0 2px #fac28d}.plane-choice b{display:block;margin-bottom:8px;font-size:14px}.plane-choice small{color:#b3c7d6;font-size:11px;line-height:1.6}.launch{background:#ffc18b;color:#152636;border:0;border-radius:3px;font-weight:bold;padding:14px 24px;letter-spacing:.03em}.subtle{border:1px solid #4f6473;background:#152737;color:#d6e5ed;border-radius:3px;padding:10px 16px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.hint{font-size:11px;color:#92acbe}.status-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;color:#b5c8d6;font:12px Consolas,monospace}.status-bar button{font-size:12px;padding:8px 14px}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;border-top:1px solid #283541;padding:22px 0}.controls h3{font-size:12px;margin:0 0 10px;color:#d3e3ed}.controls p{font-size:12px;color:#95acbd;line-height:1.8;margin:0}kbd{font:11px Consolas,monospace;color:#e5edf4;border:1px solid #455766;border-radius:3px;padding:2px 5px;white-space:nowrap}.touch-controls{display:flex;justify-content:space-between;gap:10px;padding:12px;background:#102232}.touch-controls div{display:flex;gap:8px;flex-wrap:wrap}.touch-controls button{min-height:46px;min-width:48px;padding:8px 13px;border:1px solid #556d7e;border-radius:4px;background:#253f51;color:#fff;touch-action:none;user-select:none}.touch-controls button.pressed{background:#5c795f}.touch-controls button[data-key="Space"]{background:#9e6441}.footer{font-size:11px;color:#7f98aa;padding:0 0 24px;line-height:1.7}.footer a{color:#9fb7c8}.result-stats{display:flex;gap:30px;flex-wrap:wrap;color:#ffc18b!important;font:18px Consolas,monospace!important}
+@media(hover:hover) and (pointer:fine){.touch-controls{display:none}}@media(max-width:650px){.shell{padding:0 14px}nav{padding:17px 0}nav div{gap:15px}.heading{padding-top:24px}.heading>.mission-label{display:none}.hud{padding:12px}.hud-group{gap:16px}.hud strong{font-size:17px}.hull-track{width:66px}.planes{gap:7px;margin:17px 0}.plane-choice{padding:10px 8px}.plane-choice b{font-size:12px}.plane-choice small{font-size:10px}.overlay{padding:20px}.briefing>p{font-size:12px}.briefing h2{font-size:27px}.controls{grid-template-columns:1fr;gap:16px}.status-bar{font-size:10px}.touch-controls{padding:8px;gap:6px}.touch-controls div{gap:5px}.touch-controls button{font-size:11px;min-width:38px;padding:7px 9px}canvas{height:480px}.hint{display:none}}
+@media(max-width:800px){.touch-controls{display:flex}}
+@media(max-width:650px){.hud{gap:8px}.hud-group{gap:10px}.hud strong{font-size:13px;white-space:nowrap}.hud small{font-size:8px;letter-spacing:.04em}.hull-track{width:52px}.hud-right{max-width:120px}.status-bar>div{display:flex;gap:6px;flex-shrink:0}.status-bar button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav aria-label="Main navigation"><a class="brand" href="index.html">CAEL PERRY</a><div><a href="index.html">Home</a><a href="from-scratch.html">From Scratch</a></div></nav>
+  <header class="heading"><div><p class="eyebrow">Flight lab / 01</p><h1>AFTERBURNER<span> / </span></h1><p class="mission-label">An arcade dogfight over the open coast.</p></div><p class="mission-label">THREE WAVES. ONE AIRCRAFT.</p></header>
+  <main>
+    <div class="game-wrap">
+      <canvas id="sky" width="1200" height="660" tabindex="0" aria-label="Afterburner flight game. A and D rotate the jet, W boosts, Space fires, M launches a missile, F releases flares, and P pauses.">Your browser needs Canvas support to play Afterburner.</canvas>
+      <div class="hud" aria-label="Flight instruments">
+        <div class="hud-group"><div><small>HULL</small><strong id="hull">100%</strong><div class="hull-track"><i id="hull-fill" style="width:100%"></i></div></div><div><small>WAVE</small><strong id="wave">01 / 03</strong></div><div><small>SCORE</small><strong id="score">00000</strong></div></div>
+        <div class="hud-right"><small id="lock-label">WEAPON SYSTEM</small><strong id="lock">STANDBY</strong><small id="ammo">6 MISSILES / 3 FLARES</small></div>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="briefing">
+          <p class="eyebrow" id="brief-label">Mission briefing</p><h2 id="brief-title">Own the open sky.</h2>
+          <p id="brief-text">Turn, loop, and get on the enemy's tail. Clear three waves of hostile drones over the coast. Line up your nose to lock a missile, and use flares when an incoming missile gets too close.</p>
+          <div class="planes" id="planes" aria-label="Select your aircraft">
+            <button class="plane-choice" data-plane="falcon" aria-pressed="true"><b>01 / FALCON</b><small>Balanced fighter<br>Speed &bull; Armor &bull; Agility</small></button>
+            <button class="plane-choice" data-plane="viper" aria-pressed="false"><b>02 / VIPER</b><small>Fast interceptor<br>More speed, lighter armor</small></button>
+            <button class="plane-choice" data-plane="thunder" aria-pressed="false"><b>03 / THUNDER</b><small>Heavy fighter<br>Stronger armor, slower turns</small></button>
+          </div>
+          <p id="result" class="result-stats" hidden></p>
+          <div class="actions"><button id="launch" class="launch">Launch mission &rarr;</button><button id="new-flight" class="subtle" hidden>New flight</button><span class="hint">A / D to turn &middot; Space to fire &middot; P to pause</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="touch-controls" aria-label="Touch flight controls">
+      <div><button data-key="KeyA" aria-label="Rotate counterclockwise">&#8630;</button><button data-key="KeyD" aria-label="Rotate clockwise">&#8631;</button><button data-key="KeyW">Boost</button></div>
+      <div><button data-key="Space">Fire</button><button data-key="KeyM">Missile</button><button data-key="KeyF">Flare</button></div>
+    </div>
+    <div class="status-bar"><span id="radio" role="status" aria-live="polite">Choose your aircraft. Flight controls below.</span><div><button class="subtle" id="pause" disabled>Pause</button> <button class="subtle" id="sound" aria-pressed="false">Sound: off</button></div></div>
+    <section class="controls" aria-label="How to play">
+      <div><h3>01 / FLY</h3><p><kbd>A</kbd> / <kbd>D</kbd> or <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> rotate your jet.<br>Hold <kbd>W</kbd> / <kbd>&uarr;</kbd> for afterburner. Watch the ground.</p></div>
+      <div><h3>02 / ENGAGE</h3><p>Hold <kbd>Space</kbd> for cannons. Point at a target until LOCKED, then press <kbd>M</kbd> to launch a homing missile.</p></div>
+      <div><h3>03 / SURVIVE</h3><p><kbd>F</kbd> deploys flares to break missile tracking. <kbd>P</kbd> / <kbd>Esc</kbd> pauses. Each new wave repairs and resupplies your jet.</p></div>
+    </section>
+  </main>
+  <footer class="footer">An original game by Cael Perry, built in collaboration with AI. Inspired by <a href="https://attackmove.io/jet/" target="_blank" rel="noopener">Jet Attack Move</a>. All game art is drawn in code. Best score is saved on this device: <span id="best">0</span>.</footer>
+</div>
+<script>
+'use strict';
+// Everything runs locally: canvas art, flight physics, enemy AI, audio, and score storage.
+const canvas = document.getElementById('sky'), ctx = canvas.getContext('2d');
+const $ = id => document.getElementById(id);
+const WORLD = {w:6400,h:1650}, TAU = Math.PI*2;
+const aircraft = {
+  falcon:{speed:240,turn:2.65,hp:100,color:'#dce9ed'},
+  viper:{speed:290,turn:3.25,hp:75,color:'#aed9ce'},
+  thunder:{speed:205,turn:2.1,hp:150,color:'#d6cbb6'}
+};
+let selected='falcon', mode='briefing', time=0, last=0, camera={x:0,y:0}, player, enemies=[], bullets=[], missiles=[], particles=[], flares=[], pickups=[];
+let score=0, wave=0, kills=0, flightTime=0, spawnWait=0, target=null, lockTime=0, best=0, soundOn=false, audioContext;
+const keys=new Set();
+try { best=Number(localStorage.getItem('cael-afterburner-best'))||0; } catch (_) {}
+$('best').textContent=best;
+const rand=(a,b)=>a+Math.random()*(b-a), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const ground=x=>1500+Math.sin(x*.002)*24+Math.sin(x*.005)*13;
+const dx=(a,b)=>{let d=a-b;return d>WORLD.w/2?d-WORLD.w:d< -WORLD.w/2?d+WORLD.w:d;};
+const distance=(a,b)=>Math.hypot(dx(a.x,b.x),a.y-b.y);
+const radio=message=>$('radio').textContent=message;
+function tone(frequency,duration=.06,type='sine',volume=.035){
+  if(!soundOn)return;
+  try {audioContext??=new (window.AudioContext||window.webkitAudioContext)();const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.setValueAtTime(frequency,audioContext.currentTime);g.gain.setValueAtTime(volume,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+duration);}catch(_){}
+}
+function burst(x,y,color,count=20){for(let i=0;i<count;i++){const a=rand(0,TAU),v=rand(35,180);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(.25,.8),max:.8,color,size:rand(2,5)});}}
+function makePlayer(){const a=aircraft[selected];return {x:1600,y:750,angle:0,speed:a.speed,hp:a.hp,maxHp:a.hp,turn:a.turn,color:a.color,gun:0,missileCD:0,flareCD:0,missiles:6,flares:3,invuln:2,heat:0};}
+function start(){
+  player=makePlayer();enemies=[];bullets=[];missiles=[];particles=[];flares=[];pickups=[];score=0;kills=0;wave=0;flightTime=0;spawnWait=0;target=null;lockTime=0;
+  keys.clear();mode='playing';camera={x:player.x-430,y:player.y-320};nextWave();$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';canvas.focus();updateHUD();
+}
+function nextWave(){
+  wave++;spawnWait=0;
+  player.hp=Math.min(player.maxHp,player.hp+35);player.missiles=6;player.flares=3;
+  for(let i=0;i<3+wave;i++){
+    const a=rand(-1.4,1.4),r=rand(750,1600);
+    enemies.push({x:(player.x+Math.cos(a)*r+WORLD.w)%WORLD.w,y:clamp(player.y+Math.sin(a)*r,200,1250),angle:Math.PI,speed:rand(155,185)+wave*8,hp:wave===3?55:40,maxHp:wave===3?55:40,gun:rand(1,3),missileCD:rand(7,12),turn:1.1+wave*.14,color:wave===3?'#e6a597':'#c48c78',wobble:rand(0,TAU)});
+  }
+  radio('Wave '+wave+' inbound. '+enemies.length+' drones. Hull serviced; weapons resupplied.');tone(580,.2);
+}
+function finish(won){
+  mode=won?'won':'lost';keys.clear();
+  best=Math.max(best,score);try{localStorage.setItem('cael-afterburner-best',String(best));}catch(_){}
+  $('best').textContent=best;$('planes').hidden=false;$('overlay').hidden=false;$('result').hidden=false;$('new-flight').hidden=true;
+  $('brief-label').textContent=won?'Mission complete':'Flight debrief';$('brief-title').textContent=won?'Airspace secured.':'Live to fly again.';
+  $('brief-text').textContent=won?'All three waves cleared. Choose an aircraft and take another flight.':'Try a wider turn, keep moving, and save a flare for incoming missiles. Choose an aircraft to fly again.';
+  $('result').textContent=score+' POINTS / '+kills+' DRONES / '+Math.floor(flightTime)+'s';$('launch').textContent='Fly again →';$('pause').disabled=true;
+  radio(won?'Mission complete. All hostile drones cleared.':'Aircraft lost. Review your flight and try again.');tone(won?800:120,.4);
+}
+function pause(){
+  if(mode==='playing'){
+    mode='paused';keys.clear();$('overlay').hidden=false;$('planes').hidden=true;$('result').hidden=true;$('new-flight').hidden=false;
+    $('brief-label').textContent='Flight on hold';$('brief-title').textContent='Mission paused.';$('brief-text').textContent='Take a breath. Your aircraft will be right where you left it.';$('launch').textContent='Resume flight →';$('pause').textContent='Resume';
+  }else if(mode==='paused'){mode='playing';$('overlay').hidden=true;$('pause').textContent='Pause';canvas.focus();}
+}
+function shoot(p,hostile){
+  if(p.gun>0)return;
+  p.gun=hostile?.75:.095;
+  bullets.push({x:p.x+Math.cos(p.angle)*34,y:p.y+Math.sin(p.angle)*34,vx:Math.cos(p.angle)*820,vy:Math.sin(p.angle)*820,life:1.25,hostile});
+  if(!hostile)tone(150,.035,'sawtooth',.012);
+}
+function launchMissile(){
+  if(mode!=='playing'||player.missileCD>0)return;
+  if(!player.missiles){radio('No missiles remaining. Use cannons until the next wave.');return;}
+  if(!target||lockTime<.85){radio('Hold a target ahead of your nose until LOCKED.');return;}
+  missiles.push({x:player.x,y:player.y,angle:player.angle,life:5,hostile:false,target,speed:420});player.missiles--;player.missileCD=.9;tone(320,.2,'sawtooth');radio('Missile away.');
+}
+function deployFlare(){
+  if(mode!=='playing'||player.flareCD>0)return;
+  if(!player.flares){radio('No flares remaining. Keep turning to evade.');return;}
+  player.flares--;player.flareCD=1.5;
+  for(let i=0;i<12;i++)flares.push({x:player.x,y:player.y,vx:rand(-110,110),vy:rand(-60,140),life:2});
+  let diverted=0;for(const m of missiles){if(m.hostile&&distance(m,player)<1000){m.target=null;diverted++;}}
+  radio(diverted?'Flares deployed. Incoming tracking broken.':'Flares deployed.');tone(600,.12,'triangle');
+}
+function hitPlayer(damage){
+  if(mode!=='playing'||player.invuln>0)return;
+  player.hp=Math.max(0,player.hp-damage);player.invuln=.45;burst(player.x,player.y,'#ffb678',12);tone(80,.15,'square');if(player.hp<=0){burst(player.x,player.y,'#ffc079',55);finish(false);}
+}
+function damageEnemy(e,damage){
+  if(e.hp<=0)return;e.hp-=damage;burst(e.x,e.y,'#f7c884',6);
+  if(e.hp<=0){score+=250+wave*50;kills++;burst(e.x,e.y,'#ffc18b',30);tone(100,.22,'sawtooth');if(Math.random()<.35)pickups.push({x:e.x,y:e.y,life:18});}
+}
+function update(dt){
+  time+=dt;if(mode!=='playing')return;flightTime+=dt;
+  let steer=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
+  const boosting=(keys.has('KeyW')||keys.has('ArrowUp'))&&player.heat<1;
+  player.heat=clamp(player.heat+(boosting?.22:-.3)*dt,0,1);player.angle+=steer*player.turn*dt;
+  const desiredSpeed=aircraft[selected].speed*(boosting?1.65:1);player.speed+=(desiredSpeed-player.speed)*Math.min(1,dt*2);
+  player.x=(player.x+Math.cos(player.angle)*player.speed*dt+WORLD.w)%WORLD.w;player.y+=Math.sin(player.angle)*player.speed*dt;
+  if(player.y<70){player.y=70;player.angle=Math.abs(angleDelta(player.angle,0));}
+  if(player.y>ground(player.x)-16){player.y=ground(player.x)-45;hitPlayer(40);player.angle=-Math.PI/3;if(mode!=='playing')return;radio('Terrain strike! Pull up.');}
+  player.gun-=dt;player.missileCD-=dt;player.flareCD-=dt;player.invuln-=dt;
+  if(keys.has('Space'))shoot(player,false);
+  if(Math.random()<.65)particles.push({x:player.x-Math.cos(player.angle)*25,y:player.y-Math.sin(player.angle)*25,vx:rand(-12,12),vy:rand(-12,12),life:.65,max:.65,color:boosting?'#ffb466':'#c9e6ed',size:boosting?5:2});
+  const previousTarget=target;
+  target=enemies.filter(e=>e.hp>0&&distance(e,player)<1000&&Math.abs(angleDelta(Math.atan2(e.y-player.y,dx(e.x,player.x)),player.angle))<.3).sort((a,b)=>distance(a,player)-distance(b,player))[0]||null;
+  lockTime=target?(target===previousTarget?lockTime+dt:0):0;
+  for(const e of enemies){
+    if(e.hp<=0)continue;
+    const dist=distance(e,player);let desired=Math.atan2(player.y-e.y,dx(player.x,e.x));
+    // Drones pursue, then break away instead of stacking directly on the player.
+    if(dist<220)desired+=Math.sin(time+e.wobble)>.0?1.4:-1.4;
+    if(e.y>ground(e.x)-160)desired=-Math.PI/2;
+    if(e.y<130)desired=Math.PI/2;
+    e.angle+=clamp(angleDelta(desired,e.angle),-e.turn*dt,e.turn*dt);
+    e.x=(e.x+Math.cos(e.angle)*e.speed*dt+WORLD.w)%WORLD.w;e.y=clamp(e.y+Math.sin(e.angle)*e.speed*dt,65,ground(e.x)-40);
+    e.gun-=dt;e.missileCD-=dt;
+    const aim=Math.abs(angleDelta(Math.atan2(player.y-e.y,dx(player.x,e.x)),e.angle));
+    if(aim<.22&&dist<750)shoot(e,true);
+    if(wave>1&&e.missileCD<0&&dist<1000&&aim<.55){missiles.push({x:e.x,y:e.y,angle:e.angle,life:4.5,hostile:true,target:player,speed:310});e.missileCD=rand(10,16);radio('Missile inbound. Use F to deploy flares.');tone(900,.13,'square',.025);}
+    if(dist<32){hitPlayer(25);damageEnemy(e,25);e.angle+=1.5;}
+  }
+  for(const b of bullets){
+    b.x=(b.x+b.vx*dt+WORLD.w)%WORLD.w;b.y+=b.vy*dt;b.life-=dt;
+    if(b.hostile){if(distance(b,player)<23){hitPlayer(8);b.life=0;}}
+    else {for(const e of enemies){if(e.hp>0&&distance(b,e)<27){damageEnemy(e,10);b.life=0;break;}}}
+  }
+  for(const m of missiles){
+    if(m.target&&m.target.hp>0){const a=Math.atan2(m.target.y-m.y,dx(m.target.x,m.x));m.angle+=clamp(angleDelta(a,m.angle),-2.7*dt,2.7*dt);}
+    m.x=(m.x+Math.cos(m.angle)*m.speed*dt+WORLD.w)%WORLD.w;m.y+=Math.sin(m.angle)*m.speed*dt;m.life-=dt;
+    particles.push({x:m.x,y:m.y,vx:0,vy:0,life:.5,max:.5,color:'#f6d7ad',size:3});
+    if(m.hostile&&distance(m,player)<30){hitPlayer(27);m.life=0;burst(m.x,m.y,'#ffc079');}
+    if(!m.hostile){for(const e of enemies){if(e.hp>0&&distance(m,e)<32){damageEnemy(e,70);m.life=0;break;}}}
+  }
+  for(const p of particles){p.x=(p.x+p.vx*dt+WORLD.w)%WORLD.w;p.y+=p.vy*dt;p.life-=dt;}
+  for(const f of flares){f.x=(f.x+f.vx*dt+WORLD.w)%WORLD.w;f.y+=f.vy*dt;f.vy+=55*dt;f.life-=dt;}
+  for(const p of pickups){p.life-=dt;if(distance(p,player)<55){player.hp=Math.min(player.maxHp,player.hp+20);p.life=0;score+=75;radio('Repair collected. Hull restored +20.');tone(700,.16);}}
+  bullets=bullets.filter(b=>b.life>0&&b.y>0&&b.y<WORLD.h);missiles=missiles.filter(m=>m.life>0&&m.y>0&&m.y<ground(m.x));particles=particles.filter(p=>p.life>0);flares=flares.filter(f=>f.life>0);pickups=pickups.filter(p=>p.life>0);enemies=enemies.filter(e=>e.hp>0);
+  if(!enemies.length&&mode==='playing'){spawnWait+=dt;if(spawnWait>2.5){if(wave===3)finish(true);else nextWave();}}
+  // Continuous camera across the wrapping world, with a little forward lead.
+  const desiredX=player.x-canvas.width*.42+Math.cos(player.angle)*70;
+  const diff=dx(desiredX,camera.x);camera.x=(camera.x+diff*Math.min(1,dt*4)+WORLD.w)%WORLD.w;
+  camera.y+=(clamp(player.y-canvas.height*.48,0,WORLD.h-canvas.height)-camera.y)*Math.min(1,dt*3);
+  updateHUD();
+}
+function updateHUD(){
+  $('hull').textContent=Math.ceil(player.hp/player.maxHp*100)+'%';$('hull-fill').style.width=player.hp/player.maxHp*100+'%';$('hull-fill').style.background=player.hp/player.maxHp<.3?'#ff937e':'#8cd8b2';
+  $('score').textContent=String(score).padStart(5,'0');$('wave').textContent='0'+wave+' / 03';
+  const incoming=missiles.some(m=>m.hostile&&m.target===player&&distance(m,player)<800);
+  $('lock').textContent=incoming?'INCOMING':target?(lockTime>=.85?'LOCKED':'ACQUIRING'):'SEARCHING';$('lock').style.color=incoming?'#ff9784':lockTime>=.85?'#8ee0b4':'#ffc58d';
+  $('ammo').textContent=player.missiles+' MISSILES / '+player.flares+' FLARES';
+}
+function screenX(x){let d=dx(x,camera.x+canvas.width/2);return d+canvas.width/2;}
+function jet(p,enemy=false){
+  const x=screenX(p.x),y=p.y-camera.y;
+  if(x< -80||x>canvas.width+80||y< -80||y>canvas.height+80)return;
+  ctx.save();ctx.translate(x,y);ctx.rotate(p.angle);
+  if(!enemy){ctx.fillStyle=keys.has('KeyW')||keys.has('ArrowUp')?'#ffb463':'#94d5e7';ctx.beginPath();ctx.moveTo(-23,-4);ctx.lineTo(-36-Math.random()*12,0);ctx.lineTo(-23,4);ctx.fill();}
+  ctx.fillStyle='#07152466';ctx.beginPath();ctx.ellipse(2,12,29,6,0,0,TAU);ctx.fill();
+  ctx.fillStyle=p.color;ctx.strokeStyle=enemy?'#80534a':'#7798a6';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(33,0);ctx.lineTo(10,-5);ctx.lineTo(-8,-22);ctx.lineTo(-16,-22);ctx.lineTo(-10,-5);ctx.lineTo(-23,-5);ctx.lineTo(-27,-12);ctx.lineTo(-32,-12);ctx.lineTo(-27,0);ctx.lineTo(-32,12);ctx.lineTo(-27,12);ctx.lineTo(-23,5);ctx.lineTo(-10,5);ctx.lineTo(-16,22);ctx.lineTo(-8,22);ctx.lineTo(10,5);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#244c60';ctx.beginPath();ctx.ellipse(11,0,8,2.8,0,0,TAU);ctx.fill();ctx.strokeStyle='#7b9da9';ctx.beginPath();ctx.moveTo(-19,0);ctx.lineTo(4,0);ctx.stroke();
+  if(!enemy&&player.invuln>0){ctx.strokeStyle='#c3f5e88a';ctx.beginPath();ctx.arc(0,0,39,0,TAU);ctx.stroke();}ctx.restore();
+  if(enemy){ctx.fillStyle='#142a39';ctx.fillRect(x-19,y-34,38,3);ctx.fillStyle='#d79a84';ctx.fillRect(x-19,y-34,38*p.hp/p.maxHp,3);}
+}
+function terrain(color,base,amplitude,parallax){
+  ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,canvas.height);
+  for(let x=0;x<=canvas.width+30;x+=30){let wx=x+camera.x*parallax;let y=base+Math.sin(wx*.002)*amplitude+Math.sin(wx*.005+1)*amplitude*.3-camera.y*parallax;ctx.lineTo(x,y);}
+  ctx.lineTo(canvas.width,canvas.height);ctx.closePath();ctx.fill();
+}
+function draw(){
+  const w=canvas.width,h=canvas.height;
+  let gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#355970');gradient.addColorStop(.65,'#8fb2be');gradient.addColorStop(1,'#d2cbb6');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#fff0cf';ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(w*.78-camera.x*.008,h*.25-camera.y*.08,38,0,TAU);ctx.fill();ctx.globalAlpha=1;
+  // Thin cloud layers and distant ridges move slower than the aircraft.
+  for(let i=0;i<12;i++){let x=((i*293-camera.x*.2)%(w+400)+w+400)%(w+400)-200;let y=160+(i%4)*110-camera.y*.22;ctx.fillStyle='#e0ebdf24';ctx.beginPath();ctx.ellipse(x,y,95+(i%3)*35,13+(i%2)*5,0,0,TAU);ctx.fill();}
+  terrain('#6b8b9755',h*.8+150,110,.14);terrain('#496e7d80',h*.9+250,100,.27);
+  let oceanY=1475-camera.y;ctx.fillStyle='#315d6d';ctx.fillRect(0,oceanY,w,h-oceanY);
+  ctx.strokeStyle='#c2dbd135';for(let i=0;i<10;i++){let yy=oceanY+i*14+7;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();}
+  // The lower world boundary is a visible coastline, so terrain strikes are readable.
+  ctx.fillStyle='#263f42';ctx.beginPath();ctx.moveTo(0,h);for(let x=0;x<=w+10;x+=10)ctx.lineTo(x,ground((camera.x+x+WORLD.w)%WORLD.w)-camera.y);ctx.lineTo(w,h);ctx.fill();
+  ctx.strokeStyle='#739583';ctx.lineWidth=3;ctx.beginPath();for(let x=0;x<=w+10;x+=10)ctx.lineTo(x,ground((camera.x+x+WORLD.w)%WORLD.w)-camera.y);ctx.stroke();
+  for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1)*.7;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(screenX(p.x),p.y-camera.y,p.size,0,TAU);ctx.fill();}ctx.globalAlpha=1;
+  for(const f of flares){ctx.fillStyle='#ffdb97';ctx.shadowColor='#ffd09a';ctx.shadowBlur=12;ctx.fillRect(screenX(f.x)-2,f.y-camera.y-2,4,4);}ctx.shadowBlur=0;
+  for(const p of pickups){let x=screenX(p.x),y=p.y-camera.y;ctx.strokeStyle='#a8edcb';ctx.strokeRect(x-12,y-12,24,24);ctx.fillStyle='#a8edcb';ctx.fillRect(x-6,y-2,12,4);ctx.fillRect(x-2,y-6,4,12);}
+  for(const b of bullets){ctx.strokeStyle=b.hostile?'#ffb49b':'#fff3c4';ctx.lineWidth=2;ctx.beginPath();let x=screenX(b.x),y=b.y-camera.y;ctx.moveTo(x,y);ctx.lineTo(x-b.vx*.016,y-b.vy*.016);ctx.stroke();}
+  for(const m of missiles){ctx.save();ctx.translate(screenX(m.x),m.y-camera.y);ctx.rotate(m.angle);ctx.fillStyle=m.hostile?'#ff937d':'#fff1cc';ctx.fillRect(-8,-2,16,4);ctx.fillStyle='#ffb266';ctx.fillRect(-15,-1,7,2);ctx.restore();}
+  for(const e of enemies)jet(e,true);
+  if(player){
+    jet(player);const px=screenX(player.x),py=player.y-camera.y;
+    ctx.strokeStyle='#d8f1e588';ctx.lineWidth=1;ctx.beginPath();const ax=px+Math.cos(player.angle)*120,ay=py+Math.sin(player.angle)*120;ctx.arc(ax,ay,7,0,TAU);ctx.moveTo(ax-12,ay);ctx.lineTo(ax-4,ay);ctx.moveTo(ax+4,ay);ctx.lineTo(ax+12,ay);ctx.moveTo(ax,ay-12);ctx.lineTo(ax,ay-4);ctx.stroke();
+    if(target&&target.hp>0){let tx=screenX(target.x),ty=target.y-camera.y;ctx.strokeStyle=lockTime>=.85?'#a8efc4':'#ffd49d';ctx.strokeRect(tx-38,ty-38,76,76);ctx.font='11px Consolas,monospace';ctx.fillStyle=ctx.strokeStyle;ctx.fillText(lockTime>=.85?'LOCK / M':'TRACK '+Math.min(100,Math.floor(lockTime/.85*100))+'%',tx-38,ty-47);}
+    // Off-screen target indicators guide the player back into the fight.
+    for(const e of enemies){let x=screenX(e.x),y=e.y-camera.y;if(x>25&&x<w-25&&y>95&&y<h-25)continue;let a=Math.atan2(y-h/2,x-w/2),xx=clamp(x,20,w-20),yy=clamp(y,100,h-25);ctx.save();ctx.translate(xx,yy);ctx.rotate(a);ctx.fillStyle='#ffbba0';ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.fill();ctx.restore();}
+    // Compact tactical radar, including the horizontally wrapping arena.
+    const rx=w-164,ry=h-92;ctx.fillStyle='#0c2239ad';ctx.fillRect(rx,ry,146,74);ctx.strokeStyle='#94b7c044';ctx.strokeRect(rx,ry,146,74);ctx.fillStyle='#b7d8e3';ctx.font='9px Consolas,monospace';ctx.fillText('RADAR',rx+7,ry+13);ctx.fillStyle='#94e7be';ctx.fillRect(rx+71,ry+42,4,4);
+    for(const e of enemies){const ex=clamp(dx(e.x,player.x)/25,-65,65),ey=clamp((e.y-player.y)/35,-22,22);ctx.fillStyle='#ffa78c';ctx.fillRect(rx+73+ex,ry+44+ey,3,3);}
+    ctx.fillStyle='#0c2239aa';ctx.fillRect(20,h-40,130,20);ctx.fillStyle='#d6e7eb';ctx.font='10px Consolas,monospace';ctx.fillText('BOOST',27,h-26);ctx.fillStyle='#fac28d';ctx.fillRect(68,h-32,74*(1-player.heat),5);
+  }
+}
+function frame(now){const dt=Math.min((now-last)/1000||0,.035);last=now;update(dt);draw();requestAnimationFrame(frame);}
+const boundKeys=new Set(['KeyA','KeyD','KeyW','ArrowLeft','ArrowRight','ArrowUp','Space','KeyM','KeyF','KeyP','Escape']);
+window.addEventListener('keydown',e=>{
+  if(!boundKeys.has(e.code))return;
+  if(e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;
+  e.preventDefault();if(e.repeat){if(mode==='playing')keys.add(e.code);return;}
+  if(e.code==='KeyP'||e.code==='Escape'){pause();return;}
+  if(mode!=='playing')return;keys.add(e.code);if(e.code==='KeyM')launchMissile();if(e.code==='KeyF')deployFlare();
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{keys.clear();if(mode==='playing')pause();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause();});
+document.querySelectorAll('[data-plane]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.plane;document.querySelectorAll('[data-plane]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
+document.querySelectorAll('[data-key]').forEach(button=>{
+  button.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='playing')return;button.setPointerCapture(e.pointerId);keys.add(button.dataset.key);button.classList.add('pressed');if(button.dataset.key==='KeyM')launchMissile();if(button.dataset.key==='KeyF')deployFlare();});
+  const release=()=>{keys.delete(button.dataset.key);button.classList.remove('pressed');};button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
+});
+$('launch').addEventListener('click',()=>mode==='paused'?pause():start());$('new-flight').addEventListener('click',start);$('pause').addEventListener('click',()=>{pause();if(mode==='playing')canvas.focus();});
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent='Sound: '+(soundOn?'on':'off');$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn){tone(600,.1);audioContext?.resume();}if(mode==='playing')canvas.focus();});
+function resize(){const rect=canvas.getBoundingClientRect();canvas.width=Math.round(rect.width);canvas.height=Math.round(rect.height);}
+window.addEventListener('resize',resize);resize();
+player=makePlayer();camera={x:player.x-canvas.width*.42,y:player.y-canvas.height*.48};requestAnimationFrame(frame);
+</script>
+</body>
+</html>
