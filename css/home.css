@@ -1,0 +1,15 @@
+/* Small additions to the existing Grayscale project layout. */
+.project-image-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 32px;
+    background: #fff;
+}
+.project-image { display: block; max-width: 100%; width: 360px; height: auto; }
+.project-emblem { width: 210px; }
+#projects { scroll-margin-top: 90px; }
+@media (max-width: 991px) {
+    .projects-section .featured-text { padding: 28px 12px; }
+}

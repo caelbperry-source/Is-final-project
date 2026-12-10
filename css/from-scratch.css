@@ -1,0 +1,56 @@
+/* Original styles for the from-scratch page. No framework dependencies. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background-color: #f5f3ed;
+    color: #29332f;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+a { color: #2c604c; text-underline-offset: 4px; }
+a:hover { color: #183d2f; }
+a:focus-visible { outline: 3px solid #2c604c; outline-offset: 5px; }
+.page { width: min(100% - 40px, 960px); margin: 0 auto; }
+.navigation, .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; }
+.navigation { border-bottom: 1px solid #d7dcd4; font-size: 0.9rem; }
+.section-links { display: flex; flex-wrap: wrap; gap: 24px; }
+.intro { padding: 64px 0 52px; max-width: 680px; }
+.eyebrow { margin: 0 0 10px; color: #426653; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; line-height: 1.15; }
+h1 { margin: 0 0 18px; font-size: clamp(3rem, 8vw, 4.5rem); letter-spacing: -0.04em; }
+h2 { margin: 0; font-size: 2rem; }
+h3 { margin: 0 0 12px; font-size: 1.05rem; }
+h4 { margin: 22px 0 4px; font-size: 1rem; }
+p { margin: 0 0 16px; }
+.subtitle { color: #426653; }
+.section { border-top: 1px solid #d7dcd4; padding: 40px 0; scroll-margin-top: 24px; }
+.section-heading { margin-bottom: 28px; }
+.resume-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; }
+.detail, .caption, figcaption { color: #5b665f; font-size: 0.85rem; }
+.skills-block { margin-top: 28px; padding: 24px 28px; border-left: 3px solid #426653; background: #e9ede5; }
+ol { margin: 0; padding-left: 22px; }
+ol > li { margin-top: 14px; font-weight: 700; }
+ul { padding-left: 22px; font-weight: 400; }
+.experience-grid { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 40px; margin-bottom: 28px; }
+.company-image { margin: 0; padding: 22px; background: white; border: 1px solid #d7dcd4; text-align: center; }
+.company-image img { display: block; width: 100%; height: auto; margin-bottom: 12px; }
+.video-frame { aspect-ratio: 16 / 9; margin-top: 20px; background: #e9ede5; }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tableau-frame { height: 820px; background: white; border: 1px solid #d7dcd4; }
+.caption { margin-top: 12px; }
+.footer { border-top: 1px solid #d7dcd4; font-size: 0.85rem; padding-bottom: 36px; }
+.footer p { margin: 0; }
+@media (max-width: 640px) {
+    .navigation, .footer { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .section-links { gap: 18px; }
+    .intro { padding: 44px 0; }
+    .resume-grid, .experience-grid { grid-template-columns: 1fr; gap: 24px; }
+    .company-image { max-width: 340px; }
+    .skills-block { padding: 20px; }
+    .tableau-frame { height: 950px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
